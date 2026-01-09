@@ -1,0 +1,25 @@
+[package]
+name = "rmcp-printers"
+version = "0.1.0"
+edition = "2021"
+description = "MCP server for cross-platform printer management"
+license = "MIT"
+repository = "https://github.com/sqrew/rmcp-printers"
+keywords = ["mcp", "printers", "cups", "printing", "rmcp"]
+categories = ["api-bindings"]
+
+[dependencies]
+rmcp = { version = "0.12", features = ["server", "transport-io"] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+schemars = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+printers = "2.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
